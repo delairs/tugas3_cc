@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Nginx Realtime Log Viewer</title>
+<style>
+    body {
+        background-color: #000;
+        color: #00ff00;
+        font-family: monospace;
+        padding: 20px;
+    }
+    #log {
+        white-space: pre-wrap;
+        border: 1px solid #00ff00;
+        padding: 10px;
+        background-color: #000;
+        height: 85vh;
+        overflow-y: scroll;
+    }
+</style>
+</head>
+<body>
+
+<h2>Nginx Access Log Viewer (Realtime)</h2>
+<p>Auto refresh every 2 seconds</p>
+<div id="log">Loading log...</div>
+
+<script>
+function loadLog() {
+    fetch('/logs/access.log')
+        .then(res => res.text())
+        .then(text => {
+            const logDiv = document.getElementById('log');
+            logDiv.textContent = text;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        });
+}
+
+setInterval(loadLog, 2000);
+loadLog();
+</script>
+
+</body>
+</html>

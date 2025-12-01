@@ -1,0 +1,1 @@
+docker build -t logviewer:1.0 .
