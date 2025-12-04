@@ -8,13 +8,9 @@ COPY html/ /usr/share/nginx/html/
 
 RUN mkdir -p /usr/share/nginx/html/logs
 
-# Create real file-based logs (not /dev/stdout)
 RUN touch /var/log/nginx/my_access.log \
-    && touch /var/log/nginx/my_error.log \
-    && chmod 644 /var/log/nginx/my_access.log \
-    && chmod 644 /var/log/nginx/my_error.log
+    && chmod 644 /var/log/nginx/my_access.log
 
-# Symlink viewer logs
 RUN ln -sf /var/log/nginx/my_access.log /usr/share/nginx/html/logs/access.log
 
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
